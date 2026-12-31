@@ -868,18 +868,20 @@ textarea {
 /* Portrait */
 .section.portrait-section {
   padding-bottom: 40px;
+  background: #000;
 }
 .portrait-card {
   position: relative;
   margin: 0 auto;
   width: min(560px, 100%);
+  background: #000;
 }
 .portrait-frame {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #000;
-  border: 1px solid rgba(232, 168, 76, 0.45);
-  box-shadow: 0 24px 60px -24px rgba(232, 168, 76, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 .portrait-frame img {
   display: block;
