@@ -133,6 +133,7 @@ textarea {
   font-size: 1.05rem;
   letter-spacing: 0.08em;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .brand__handle {

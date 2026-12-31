@@ -154,7 +154,7 @@
       const details = document.getElementById("briefMessage")?.value.trim() || "";
       const subject = `Video Editing Inquiry — ${type} (${name})`;
       const body = [
-        `Hi Sikder,`,
+        `Hi Sofiur Rahman,`,
         ``,
         `Name: ${name}`,
         `Project Type: ${type}`,
