@@ -7,27 +7,6 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Live NLE timecode HUD (24 fps style display)
-  const tcEl = document.getElementById("liveTimecode");
-  if (tcEl) {
-    const start = Date.now();
-    const pad = (n) => String(n).padStart(2, "0");
-    const tick = () => {
-      const elapsedMs = Date.now() - start;
-      const totalFrames = Math.floor((elapsedMs / 1000) * 24);
-      const frames = totalFrames % 24;
-      const totalSeconds = Math.floor(totalFrames / 24);
-      const seconds = totalSeconds % 60;
-      const minutes = Math.floor(totalSeconds / 60) % 60;
-      const hours = Math.floor(totalSeconds / 3600) % 24;
-      tcEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
-    };
-    tick();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(tick, 125);
-    }
-  }
-
   // Top scroll progress timeline
   const progressBar = document.getElementById("scrollProgress");
   if (progressBar) {
