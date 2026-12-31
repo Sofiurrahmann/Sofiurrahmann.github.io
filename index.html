@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sikder — Video Editor &amp; Visual Storyteller</title>
+  <meta name="description" content="Portfolio of Sikder (@Sikder_in), a video editor crafting documentary essays, explainer commentary, motion graphics, and high-retention edits." />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta property="og:title" content="Sikder — Video Editor &amp; Visual Storyteller" />
+  <meta property="og:description" content="Documentary essays, explainer commentary, motion graphics, and high-retention edits crafted in Adobe Creative Cloud." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i.ytimg.com/vi/mZSs4lW9-n8/hqdefault.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle Scroll Progress Timeline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgress"></span>
+  </div>
+
+  <!-- Film Grain Ambient Layer -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Sikder Home">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="brand__name">SIKDER</span>
+        <span class="brand__handle">@Sikder_in</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#formats">Formats</a>
+        <a href="#process">Process</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Book an Edit</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="hud-tc" aria-hidden="true">
+          <span class="hud-tc__label">TC</span>
+          <span id="liveTimecode">00:00:00:00</span>
+        </span>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            <span>VIDEO EDITOR · DOCUMENTARY &amp; STORYTELLING</span>
+          </div>
+
+          <h1 class="hero__title">
+            Stories cut to<br />
+            <span class="hero__accent">hold every frame.</span>
+          </h1>
+
+          <p class="hero__lead">
+            I’m <strong>Sikder</strong> — a video editor crafting documentary essays, explainer commentary,
+            and sharp social edits built to hook viewers from the opening second.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#work">
+              <span>Explore Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Book an Edit</a>
+            <a class="btn btn--text" href="https://www.youtube.com/@Sikder_in" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="meta-item">
+              <span class="meta-item__label">FOCUS</span>
+              <span class="meta-item__val">Documentary &amp; LinkedIn</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__label">SUITE</span>
+              <span class="meta-item__val">Adobe Creative Cloud</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-item__label">STATUS</span>
+              <span class="meta-item__val meta-item__val--live">
+                <span class="status-dot"></span> Open for projects
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screening Monitor Card -->
+        <div class="hero__monitor reveal">
+          <div class="monitor">
+            <div class="monitor__bar">
+              <div class="monitor__bar-left">
+                <span class="rec-dot rec-dot--sm"></span>
+                <span>PREVIEW · SEQ_01</span>
+              </div>
+              <div class="monitor__bar-right">
+                <span>16:9</span>
+                <span class="sep">·</span>
+                <span class="amber">24 FPS</span>
+              </div>
+            </div>
+
+            <button
+              class="monitor__screen js-open-video"
+              type="button"
+              data-video-id="mZSs4lW9-n8"
+              data-video-title="Humanity's FARTHEST Journey | Sikder"
+              data-video-tag="Documentary Essay · Voyager 1"
+              data-video-url="https://youtu.be/mZSs4lW9-n8"
+              aria-label="Play Humanity's FARTHEST Journey"
+            >
+              <img
+                src="https://i.ytimg.com/vi/mZSs4lW9-n8/maxresdefault.jpg"
+                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mZSs4lW9-n8/hqdefault.jpg';"
+                alt="Humanity's FARTHEST Journey — Sikder"
+                loading="eager"
+              />
+              <span class="monitor__vignette" aria-hidden="true"></span>
+              <span class="crop crop--tl" aria-hidden="true"></span>
+              <span class="crop crop--tr" aria-hidden="true"></span>
+              <span class="crop crop--bl" aria-hidden="true"></span>
+              <span class="crop crop--br" aria-hidden="true"></span>
+
+              <span class="play-btn" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 20,12 8,19"/></svg>
+              </span>
+
+              <span class="monitor__caption">
+                <span class="monitor__cap-eyebrow">FEATURED EDIT</span>
+                <span class="monitor__cap-title">Humanity's FARTHEST Journey</span>
+              </span>
+            </button>
+
+            <!-- Decorative NLE Timeline Strip -->
+            <div class="monitor__timeline" aria-hidden="true">
+              <div class="tl-track tl-track--v2">
+                <span class="tl-label">V2</span>
+                <div class="tl-clips">
+                  <span class="clip clip--amber" style="left:2%;width:18%"></span>
+                  <span class="clip clip--amber" style="left:28%;width:24%"></span>
+                  <span class="clip clip--amber" style="left:60%;width:15%"></span>
+                  <span class="clip clip--amber" style="left:82%;width:14%"></span>
+                </div>
+              </div>
+              <div class="tl-track tl-track--v1">
+                <span class="tl-label">V1</span>
+                <div class="tl-clips">
+                  <span class="clip clip--slate" style="left:0%;width:26%"></span>
+                  <span class="clip clip--active" style="left:27%;width:31%"></span>
+                  <span class="clip clip--slate" style="left:59%;width:21%"></span>
+                  <span class="clip clip--slate" style="left:81%;width:19%"></span>
+                </div>
+              </div>
+              <div class="tl-track tl-track--a1">
+                <span class="tl-label">A1</span>
+                <div class="tl-waveform"></div>
+              </div>
+              <div class="tl-playhead"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Capabilities Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>DOCUMENTARY ESSAYS</span><span class="dot">◆</span>
+        <span>EXPLAINER COMMENTARY</span><span class="dot">◆</span>
+        <span>LINKEDIN CLIPS</span><span class="dot">◆</span>
+        <span>MOTION GRAPHICS</span><span class="dot">◆</span>
+        <span>AUDIO MIXING</span><span class="dot">◆</span>
+        <span>THUMBNAIL DESIGN</span><span class="dot">◆</span>
+        <span>DOCUMENTARY ESSAYS</span><span class="dot">◆</span>
+        <span>EXPLAINER COMMENTARY</span><span class="dot">◆</span>
+        <span>LINKEDIN CLIPS</span><span class="dot">◆</span>
+        <span>MOTION GRAPHICS</span><span class="dot">◆</span>
+        <span>AUDIO MIXING</span><span class="dot">◆</span>
+        <span>THUMBNAIL DESIGN</span><span class="dot">◆</span>
+      </div>
+    </div>
+
+    <!-- Selected Work -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">01 · SELECTED WORK</span>
+            <h2 class="section-title">Featured Edits</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All (2)</button>
+            <button class="filter-btn" type="button" data-filter="documentary" role="tab" aria-selected="false">Documentary</button>
+            <button class="filter-btn" type="button" data-filter="essay" role="tab" aria-selected="false">Video Essay</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- Project 1 -->
+          <article class="work-card reveal" data-category="documentary">
+            <button
+              class="work-card__media js-open-video"
+              type="button"
+              data-video-id="mZSs4lW9-n8"
+              data-video-title="Humanity's FARTHEST Journey | Sikder"
+              data-video-tag="16:9 · Documentary Storytelling"
+              data-video-url="https://youtu.be/mZSs4lW9-n8"
+              aria-label="Watch Humanity's FARTHEST Journey"
+            >
+              <img
+                src="https://i.ytimg.com/vi/mZSs4lW9-n8/maxresdefault.jpg"
+                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mZSs4lW9-n8/hqdefault.jpg';"
+                alt="Humanity's FARTHEST Journey | Sikder thumbnail"
+                loading="lazy"
+              />
+              <span class="work-card__badge">16:9 · YOUTUBE</span>
+              <span class="work-card__play" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 20,12 8,19"/></svg>
+              </span>
+            </button>
+
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="pill">Documentary</span>
+                <span class="mono muted">@Sikder_in</span>
+              </div>
+              <h3 class="work-card__title">Humanity's FARTHEST Journey</h3>
+              <p class="work-card__desc">
+                A deep-space visual story exploring NASA’s Voyager 1 spacecraft—paced for tension, clarity, and atmospheric immersion from launch to interstellar space.
+              </p>
+              <div class="work-card__footer">
+                <div class="mini-tags">
+                  <span>Story Pacing</span>
+                  <span>Sound Design</span>
+                  <span>Thumbnail</span>
+                </div>
+                <div class="work-card__actions">
+                  <button
+                    class="link-btn js-open-video"
+                    type="button"
+                    data-video-id="mZSs4lW9-n8"
+                    data-video-title="Humanity's FARTHEST Journey | Sikder"
+                    data-video-tag="16:9 · Documentary Storytelling"
+                    data-video-url="https://youtu.be/mZSs4lW9-n8"
+                  >
+                    Play Here
+                  </button>
+                  <a class="link-btn link-btn--muted" href="https://youtu.be/mZSs4lW9-n8" target="_blank" rel="noopener noreferrer">
+                    YouTube ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="work-card reveal" data-category="essay">
+            <button
+              class="work-card__media js-open-video"
+              type="button"
+              data-video-id="Ukf5jY53J3Y"
+              data-video-title="The Reality of Yogi’s Uttar Pradesh | Sikder"
+              data-video-tag="16:9 · Explainer &amp; Video Essay"
+              data-video-url="https://youtu.be/Ukf5jY53J3Y"
+              aria-label="Watch The Reality of Yogi's Uttar Pradesh"
+            >
+              <img
+                src="https://i.ytimg.com/vi/Ukf5jY53J3Y/maxresdefault.jpg"
+                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Ukf5jY53J3Y/hqdefault.jpg';"
+                alt="The Reality of Yogi's Uttar Pradesh | Sikder thumbnail"
+                loading="lazy"
+              />
+              <span class="work-card__badge">16:9 · YOUTUBE</span>
+              <span class="work-card__play" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 20,12 8,19"/></svg>
+              </span>
+            </button>
+
+            <div class="work-card__body">
+              <div class="work-card__meta">
+                <span class="pill">Video Essay</span>
+                <span class="mono muted">@Sikder_in</span>
+              </div>
+              <h3 class="work-card__title">The Reality of Yogi’s Uttar Pradesh</h3>
+              <p class="work-card__desc">
+                Long-form commentary and explainer essay blending archival visuals, structured narrative chapters, clean voiceover mixing, and graphic overlays.
+              </p>
+              <div class="work-card__footer">
+                <div class="mini-tags">
+                  <span>Narrative Cut</span>
+                  <span>Graphics</span>
+                  <span>Voice Mix</span>
+                </div>
+                <div class="work-card__actions">
+                  <button
+                    class="link-btn js-open-video"
+                    type="button"
+                    data-video-id="Ukf5jY53J3Y"
+                    data-video-title="The Reality of Yogi’s Uttar Pradesh | Sikder"
+                    data-video-tag="16:9 · Explainer &amp; Video Essay"
+                    data-video-url="https://youtu.be/Ukf5jY53J3Y"
+                  >
+                    Play Here
+                  </button>
+                  <a class="link-btn link-btn--muted" href="https://youtu.be/Ukf5jY53J3Y" target="_blank" rel="noopener noreferrer">
+                    YouTube ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="more-work reveal">
+          <p class="muted">Want to see more uploads as they drop?</p>
+          <a class="btn btn--ghost" href="https://www.youtube.com/@Sikder_in" target="_blank" rel="noopener noreferrer">
+            Visit @Sikder_in on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Formats -->
+    <section class="section section--alt" id="formats">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">02 · DELIVERY FORMATS</span>
+            <h2 class="section-title">Built for every screen</h2>
+          </div>
+          <p class="section-sub">Clean exports, safe-zone framing, and readable captions tailored for muted autoplay and long-form viewing.</p>
+        </div>
+
+        <div class="formats-grid">
+          <div class="format-card reveal">
+            <div class="format-visual">
+              <div class="ratio-box ratio-box--16-9">
+                <span class="safe-zone"></span>
+                <span class="ratio-label">16:9</span>
+              </div>
+            </div>
+            <div class="format-info">
+              <span class="pill pill--amber">YOUTUBE &amp; BRAND</span>
+              <h3>Widescreen Master</h3>
+              <p class="mono accent-text">1920 × 1080 / 4K · 24 fps</p>
+              <p class="muted">Documentary essays, YouTube uploads, explainer films, and featured showcase videos.</p>
+            </div>
+          </div>
+
+          <div class="format-card reveal">
+            <div class="format-visual">
+              <div class="ratio-box ratio-box--9-16">
+                <span class="safe-zone"></span>
+                <span class="ratio-label">9:16</span>
+              </div>
+            </div>
+            <div class="format-info">
+              <span class="pill">MOBILE FEED</span>
+              <h3>Vertical Cut</h3>
+              <p class="mono accent-text">1080 × 1920 · 30 / 60 fps</p>
+              <p class="muted">LinkedIn mobile videos, Reels, and YouTube Shorts with punchy hooks and burned-in captions.</p>
+            </div>
+          </div>
+
+          <div class="format-card reveal">
+            <div class="format-visual">
+              <div class="ratio-box ratio-box--1-1">
+                <span class="safe-zone"></span>
+                <span class="ratio-label">1:1</span>
+              </div>
+            </div>
+            <div class="format-info">
+              <span class="pill">SOCIAL FEED</span>
+              <h3>Square Cut</h3>
+              <p class="mono accent-text">1080 × 1080 · 24 / 30 fps</p>
+              <p class="muted">Balanced across desktop and mobile feeds for interviews, commentary, and clip highlights.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Production Pipeline -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">03 · WORKFLOW</span>
+            <h2 class="section-title">Post-Production Pipeline</h2>
+          </div>
+          <span class="mono muted-tag">RAW FOOTAGE → MASTER DELIVERY</span>
+        </div>
+
+        <div class="process-grid">
+          <div class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Ingest &amp; Audit</h3>
+            <p>Organize raw media, sync audio, review scripts, and pull the strongest takes and moments.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Story &amp; Hook Cut</h3>
+            <p>Trim dead air, shape a compelling opening hook, and build tight narrative pacing.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Motion &amp; Captions</h3>
+            <p>Add clean kinetic typography, lower thirds, vector callouts, and readable subtitles.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3>Color &amp; Audio Mix</h3>
+            <p>Balance skin tones and contrast, reduce noise, layer SFX, and master voice to -14 LUFS.</p>
+          </div>
+          <div class="step-card step-card--final reveal">
+            <span class="step-num">05</span>
+            <h3>Deliver &amp; Ship</h3>
+            <p>Export feed-ready H.264 masters, captions, and custom thumbnails ready to publish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Suite / Toolkit -->
+    <section class="section section--alt" id="toolkit">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-tag">04 · SOFTWARE STACK</span>
+            <h2 class="section-title">Adobe Creative Cloud</h2>
+          </div>
+          <p class="section-sub">A tightly integrated five-app post-production pipeline for video, motion, graphics, and sound.</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="tool-card reveal">
+            <div class="tool-tile">Pr</div>
+            <h3>Premiere Pro</h3>
+            <p>Primary NLE for long-form documentary assembly, pacing, multi-track cuts, and final exports.</p>
+          </div>
+          <div class="tool-card reveal">
+            <div class="tool-tile">Ae</div>
+            <h3>After Effects</h3>
+            <p>Motion graphics, kinetic typography, smooth transitions, animated callouts, and lower thirds.</p>
+          </div>
+          <div class="tool-card reveal">
+            <div class="tool-tile">Ps</div>
+            <h3>Photoshop</h3>
+            <p>High-impact YouTube thumbnails, photo compositing, frame cleanups, and visual stills.</p>
+          </div>
+          <div class="tool-card reveal">
+            <div class="tool-tile">Ai</div>
+            <h3>Illustrator</h3>
+            <p>Crisp vector icons, custom maps, brand marks, and scalable overlays for video assets.</p>
+          </div>
+          <div class="tool-card reveal">
+            <div class="tool-tile">Au</div>
+            <h3>Audition</h3>
+            <p>Dialogue cleanup, noise reduction, SFX layering, and balanced loudness mastering.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="section-tag">05 · ABOUT</span>
+          <h2 class="section-title">Clarity first.<br />Style that serves the story.</h2>
+        </div>
+
+        <div class="about-copy reveal">
+          <p>
+            I’m <strong>Sikder</strong>, the editor and creator behind <strong>@Sikder_in</strong> on YouTube.
+            I focus on turning complex topics, raw footage, and long recordings into structured, engaging edits that feel intentional—never cluttered.
+          </p>
+          <p>
+            Whether it’s a documentary deep dive into space exploration, an explainer video essay, or a crisp talking-head clip built for social feeds,
+            every cut is guided by pacing, clear sound design, and visuals that keep viewers watching to the end frame.
+          </p>
+
+          <ul class="about-list">
+            <li><span class="amber">▸</span> Documentary essays &amp; long-form YouTube storytelling</li>
+            <li><span class="amber">▸</span> Explainer commentary, archival visuals &amp; chapter pacing</li>
+            <li><span class="amber">▸</span> Motion graphics, custom vector assets &amp; thumbnail design</li>
+            <li><span class="amber">▸</span> Dialogue cleanup, SFX layering &amp; audio mastering</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-panel__stripes" aria-hidden="true"></div>
+
+          <div class="contact-grid">
+            <div class="contact-left">
+              <span class="section-tag">END OF REEL · BOOKINGS OPEN</span>
+              <h2 class="contact-title">Let’s cut your next standout video.</h2>
+              <p class="contact-sub">
+                Send your project details, reference style, or raw footage link. I reply directly via email.
+              </p>
+
+              <div class="email-box">
+                <span class="mono" id="emailAddress">sofiurrahman702@gmail.com</span>
+                <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+              </div>
+
+              <div class="contact-links">
+                <a class="btn btn--primary" href="mailto:sofiurrahman702@gmail.com?subject=Video%20Editing%20Inquiry">
+                  Email Me
+                </a>
+                <a class="btn btn--ghost" href="https://www.youtube.com/@Sikder_in" target="_blank" rel="noopener noreferrer">
+                  YouTube @Sikder_in ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Client-Side Mailto Project Brief Form -->
+            <form class="brief-form" id="briefForm">
+              <div class="brief-form__head">
+                <span class="mono">QUICK PROJECT BRIEF</span>
+                <span class="mono muted">OPENS EMAIL DRAFT</span>
+              </div>
+
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" id="briefName" placeholder="e.g. Alex" required />
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Project Type</span>
+                  <select id="briefType">
+                    <option value="Documentary / Video Essay">Documentary / Video Essay</option>
+                    <option value="LinkedIn / Short-Form Clips">LinkedIn / Short-Form Clips</option>
+                    <option value="YouTube Editing Retainer">YouTube Editing Retainer</option>
+                    <option value="Motion Graphics & Thumbnail">Motion Graphics &amp; Thumbnail</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Aspect Ratio</span>
+                  <select id="briefFormat">
+                    <option value="16:9 Widescreen">16:9 Widescreen</option>
+                    <option value="9:16 Vertical">9:16 Vertical</option>
+                    <option value="1:1 Square">1:1 Square</option>
+                    <option value="Multiple Formats">Multiple Formats</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Project Details</span>
+                <textarea id="briefMessage" rows="3" placeholder="Runtime, deadline, reference style, or links to footage..." required></textarea>
+              </label>
+
+              <button class="btn btn--primary btn--full" type="submit">
+                Draft Inquiry Email →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-left">
+        <span class="brand__name">SIKDER</span>
+        <span class="muted">· Video Editor &amp; Visual Storyteller</span>
+      </div>
+      <div class="footer-center mono">
+        TC OUT 00:02:14:08 · © <span id="year">2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@Sikder_in" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="mailto:sofiurrahman702@gmail.com">Email</a>
+        <a href="https://github.com/Sofiurrahmann" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Lightbox Modal -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="video-modal__backdrop" data-close-modal></div>
+    <div class="video-modal__dialog">
+      <div class="video-modal__head">
+        <div>
+          <span class="mono modal-tag" id="modalTag">16:9 · YOUTUBE</span>
+          <h3 id="modalTitle">Video Preview</h3>
+        </div>
+        <div class="video-modal__head-actions">
+          <a class="link-btn link-btn--muted" id="modalExternal" href="#" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+          <button class="modal-close" type="button" data-close-modal aria-label="Close video player">✕</button>
+        </div>
+      </div>
+      <div class="video-modal__player">
+        <iframe
+          id="modalIframe"
+          src=""
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
