@@ -865,6 +865,54 @@ textarea {
   color: var(--muted);
 }
 
+/* Portrait */
+.section.portrait-section {
+  padding-bottom: 8px;
+}
+.portrait-card {
+  margin: 0 auto;
+  width: min(380px, 100%);
+  padding: 16px 16px 20px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid rgba(232, 168, 76, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px -24px rgba(232, 168, 76, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.portrait-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(232, 168, 76, 0.35);
+}
+.portrait-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 491 / 437;
+  object-fit: contain;
+  background: #fff;
+}
+.portrait-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 16px;
+}
+.portrait-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+.portrait-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
 /* About */
 .about-grid {
   display: grid;
