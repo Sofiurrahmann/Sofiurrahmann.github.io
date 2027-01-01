@@ -1640,3 +1640,64 @@ textarea {
   .toolkit-grid .tool-card:hover { transform: none; }
   .toolkit-grid .tool-card h3::after { transition: none; }
 }
+
+
+/* Compact toolkit: small icon + app name pills only */
+.toolkit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.toolkit-grid .tool-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px 9px 9px;
+  border-radius: 999px;
+}
+
+.toolkit-grid .tool-card::before {
+  right: -40px;
+  top: -50px;
+  width: 110px;
+  height: 110px;
+}
+
+.toolkit-grid .tool-card .tool-tile {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+.toolkit-grid .tool-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.toolkit-grid .tool-card h3::after { display: none; }
+.toolkit-grid .tool-card p { display: none; }
+
+.toolkit-grid .tool-card:hover {
+  transform: translateY(-5px) rotateX(4deg) rotateY(-4deg);
+}
+.toolkit-grid .tool-card:nth-child(even):hover {
+  transform: translateY(-5px) rotateX(4deg) rotateY(4deg);
+}
+
+@media (max-width: 560px) {
+  .toolkit-grid { gap: 10px; }
+  .toolkit-grid .tool-card { padding: 8px 16px 8px 8px; gap: 10px; }
+  .toolkit-grid .tool-card .tool-tile { width: 38px; height: 38px; font-size: 0.98rem; }
+  .toolkit-grid .tool-card h3 { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-grid .tool-card:hover { transform: none; }
+}
