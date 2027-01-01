@@ -1453,3 +1453,190 @@ textarea {
     animation: none;
   }
 }
+
+
+/* Adobe Creative Cloud app colours */
+.toolkit-grid { perspective: 1100px; }
+
+/* Premiere Pro: deep purple / lavender-violet */
+.toolkit-grid .tool-card:nth-child(1) {
+  --app-bg: #00005b;
+  --app-bg-2: #3b1470;
+  --app-accent: #9999ff;
+  --app-accent-2: #ea77ff;
+}
+/* After Effects: dark indigo / periwinkle */
+.toolkit-grid .tool-card:nth-child(2) {
+  --app-bg: #00005b;
+  --app-bg-2: #141452;
+  --app-accent: #9999ff;
+  --app-accent-2: #7d7dff;
+}
+/* Photoshop: dark navy / bright blue */
+.toolkit-grid .tool-card:nth-child(3) {
+  --app-bg: #001e36;
+  --app-bg-2: #003a66;
+  --app-accent: #31a8ff;
+  --app-accent-2: #7cc7ff;
+}
+/* Illustrator: dark brown / orange */
+.toolkit-grid .tool-card:nth-child(4) {
+  --app-bg: #330000;
+  --app-bg-2: #4a1e00;
+  --app-accent: #ff9a00;
+  --app-accent-2: #ffc46b;
+}
+/* Audition: dark teal / bright mint */
+.toolkit-grid .tool-card:nth-child(5) {
+  --app-bg: #00231f;
+  --app-bg-2: #00463c;
+  --app-accent: #00e4bb;
+  --app-accent-2: #6ff5d8;
+}
+
+.toolkit-grid .tool-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(130% 100% at 12% 0%, color-mix(in srgb, var(--app-accent) 30%, transparent), transparent 56%),
+    linear-gradient(150deg, var(--app-bg-2), var(--app-bg) 58%, #0c0d12 125%);
+  background-size: 170% 170%, 180% 180%;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 55%, transparent);
+  box-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--app-accent) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: appGlow 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(var(--tool-index, 0) * -900ms);
+}
+
+/* Keep the staggered scroll reveal, then let the brand glow keep running */
+.toolkit-grid .tool-card.reveal.is-visible {
+  animation:
+    toolReveal 0.6s ease backwards,
+    appGlow 5.5s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--tool-index, 0) * 90ms),
+    calc(var(--tool-index, 0) * -900ms);
+}
+
+/* Pulsing brand-colour glow in the corner of each card */
+.toolkit-grid .tool-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: auto;
+  bottom: auto;
+  right: -70px;
+  top: -80px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--app-accent) 50%, transparent), transparent 68%);
+  filter: blur(6px);
+  opacity: 0.65;
+  pointer-events: none;
+  animation: appPulse 4.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--tool-index, 0) * -700ms);
+}
+
+/* Shine sweep across the card on hover */
+.toolkit-grid .tool-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.14) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.toolkit-grid .tool-card:hover::after { transform: translateX(120%); }
+
+
+.toolkit-grid .tool-card .tool-tile,
+.toolkit-grid .tool-card h3,
+.toolkit-grid .tool-card p {
+  position: relative;
+  z-index: 1;
+}
+
+/* App icon tile in the official app colours, gently floating */
+.toolkit-grid .tool-card .tool-tile {
+  background: linear-gradient(145deg, var(--app-bg-2), var(--app-bg));
+  color: var(--app-accent);
+  border: 1.5px solid color-mix(in srgb, var(--app-accent) 80%, transparent);
+  box-shadow:
+    0 12px 30px -10px color-mix(in srgb, var(--app-accent) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 65%, transparent);
+  animation-delay: calc(var(--tool-index, 0) * -650ms);
+}
+
+.toolkit-grid .tool-card h3 {
+  color: color-mix(in srgb, var(--app-accent) 32%, #ffffff);
+}
+.toolkit-grid .tool-card h3::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+  transition: width 0.45s ease;
+}
+.toolkit-grid .tool-card:hover h3::after { width: 68px; }
+
+.toolkit-grid .tool-card p { color: rgba(238, 242, 255, 0.84); }
+
+/* Hover lift with a slight tilt, alternating direction per card */
+.toolkit-grid .tool-card:hover {
+  transform: translateY(-9px) rotateX(4deg) rotateY(-4deg);
+  border-color: color-mix(in srgb, var(--app-accent) 90%, transparent);
+  transition-delay: 0s;
+}
+.toolkit-grid .tool-card:nth-child(even):hover {
+  transform: translateY(-9px) rotateX(4deg) rotateY(4deg);
+}
+.toolkit-grid .tool-card:hover .tool-tile {
+  border-color: var(--app-accent);
+  box-shadow:
+    0 16px 36px -10px color-mix(in srgb, var(--app-accent) 85%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@keyframes appGlow {
+  from {
+    background-position: 0% 0%, 0% 50%;
+    box-shadow:
+      0 14px 34px -18px color-mix(in srgb, var(--app-accent) 45%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  to {
+    background-position: 90% 20%, 100% 50%;
+    box-shadow:
+      0 22px 48px -16px color-mix(in srgb, var(--app-accent) 75%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes appPulse {
+  from { opacity: 0.4; transform: scale(0.92); }
+  to { opacity: 0.85; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-grid .tool-card,
+  .toolkit-grid .tool-card.reveal.is-visible,
+  .toolkit-grid .tool-card::before,
+  .toolkit-grid .tool-card .tool-tile {
+    animation: none;
+  }
+  .toolkit-grid .tool-card::after { display: none; }
+  .toolkit-grid .tool-card:hover { transform: none; }
+  .toolkit-grid .tool-card h3::after { transition: none; }
+}
