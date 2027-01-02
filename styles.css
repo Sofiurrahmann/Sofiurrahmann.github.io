@@ -1741,3 +1741,28 @@ textarea {
   .toolkit-grid .tool-card.reveal.is-visible { animation: none; }
   .toolkit-grid .tool-card:hover .tool-tile { transform: none; }
 }
+
+
+/* Toolkit: glassmorphism pill badge under app icon + name */
+.toolkit-grid .tool-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .toolkit-grid .tool-card { background: rgba(255, 255, 255, 0.14); }
+}
+.toolkit-grid .tool-card:hover,
+.toolkit-grid .tool-card:nth-child(even):hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-grid .tool-card:hover,
+  .toolkit-grid .tool-card:nth-child(even):hover { transform: none; }
+}
