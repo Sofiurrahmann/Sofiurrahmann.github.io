@@ -66,7 +66,7 @@
     if (modalTitle) modalTitle.textContent = title || "Video Preview";
     if (modalTag) modalTag.textContent = tag || "16:9 · YOUTUBE";
     if (modalExternal) modalExternal.href = url || `https://youtu.be/${id}`;
-    modalIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    modalIframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&showinfo=0`;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   };
