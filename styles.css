@@ -1891,3 +1891,8 @@ body{background:radial-gradient(720px 460px at 92% -4%,rgba(255,107,74,.16),tran
 .video-modal__dialog{background:#fffdf9;color:var(--text);border-radius:24px}
 .modal-tag{color:#c2410c}
 @media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
+
+header .nav-links a.nav-cta{color:#fff !important}
+#toolkit .toolkit-grid .tool-card h3{font-family:var(--font-sans);font-weight:650}
+.portrait-section{background:#fffdf9}
+.muted-tag{color:var(--muted)}
