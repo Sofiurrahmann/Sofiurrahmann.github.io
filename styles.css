@@ -1851,3 +1851,43 @@ body{background:radial-gradient(720px 460px at 92% -4%,rgba(255,107,74,.16),tran
   .work-card,.work-card__media img,.format-card,.step-card,.btn{transition:none}
   .work-card:hover,.format-card:hover,.step-card:hover,.btn:hover{transform:none}
 }
+
+/* Original redesign polish */
+.nav-links a.nav-cta{color:#fff}
+.nav-links a.nav-cta:hover{color:#fff;background:linear-gradient(120deg,#6d28d9,#c026d3 58%,#ff6b4a)}
+.rec-dot{background:#ff6b4a;box-shadow:0 0 0 4px rgba(255,107,74,.18)}
+.brand__handle{color:var(--muted)}
+.eyebrow__dot{background:#6d28d9}
+.grain{opacity:.035}
+.hero__glow{display:none}
+.scroll-progress__bar{background:linear-gradient(90deg,#6d28d9,#ff6b4a)}
+.btn--text{color:var(--text)}
+.btn--text:hover{color:#6d28d9}
+.meta-item{background:#fff;border:1px solid #e8ddcf;border-radius:18px;padding:16px 20px;text-align:left;box-shadow:0 10px 28px rgba(29,23,48,.06)}
+.meta-item__label{font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta-item__val{font-family:var(--font-display);font-weight:700;color:var(--text)}
+.ticker{background:#1d1730;color:#f3eefc;border-block:none}
+.ticker .dot{color:#ff6b4a}
+.section-tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c2410c}
+#toolkit .section-tag,.contact-panel .section-tag{color:#ffb59d}
+.pill{border:1px solid #e2d4f5;background:#f3ecf8;color:#5b21b6;border-radius:999px}
+.pill--amber{border-color:#ffd9cc;background:#fff1ea;color:#c2410c}
+.mini-tags span{border:1px solid #eadfd2;background:#fbf7f0;color:var(--muted);border-radius:999px}
+.link-btn{color:#6d28d9;font-weight:650}
+.link-btn--muted{color:var(--muted)}
+.work-card__play{background:linear-gradient(135deg,#6d28d9,#ff6b4a);color:#fff;box-shadow:0 14px 30px rgba(109,40,217,.35)}
+.format-visual{background:linear-gradient(150deg,#f3ecf8,#fff1ea)}
+.ratio-box{border-color:#c9b8e8;background:rgba(255,255,255,.65);color:#5b21b6}
+.accent-text{color:#c2410c}
+.about-list .amber{color:#ff6b4a}
+.contact-panel__stripes{display:none}
+.email-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;color:#fff}
+.copy-btn{background:#fff;color:#1d1730;border-radius:10px;font-weight:650}
+.brief-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px}
+.brief-form__head{color:#f0eafc}
+.field span{color:#f0eafc}
+.field input,.field select,.field textarea{background:#fff;border:1px solid #e2d4f5;border-radius:14px;color:#1d1730}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#ff6b4a;outline:2px solid rgba(255,107,74,.3);outline-offset:1px}
+.video-modal__dialog{background:#fffdf9;color:var(--text);border-radius:24px}
+.modal-tag{color:#c2410c}
+@media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
